@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Генератор документа школы</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+  <div class="w-full max-w-2xl mx-auto p-4 sm:p-6 md:p-8">
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+      <div class="p-8">
+        <!-- Header -->
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center justify-center bg-blue-100 rounded-xl p-3 mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <h1 class="text-3xl font-bold text-gray-800">Форма для Документа</h1>
+          <p class="text-gray-500 mt-2">Заполните все поля для создания файла .docx</p>
+        </div>
+
+        <!-- Form -->
+        <form id="infoForm" class="space-y-6">
+          <div>
+            <label for="rayon" class="block text-sm font-medium text-gray-700 mb-1">Район</label>
+            <input id="rayon" type="text" class="block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Например, Первомайский">
+            <p id="rayonError" class="text-red-500 text-xs mt-1 hidden">Это поле обязательно для заполнения.</p>
+          </div>
+
+          <div>
+            <label for="location" class="block text-sm font-medium text-gray-700 mb-1">Место нахождения здания</label>
+            <input id="location" type="text" class="block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="г. Бишкек, ул. Жибек Жолу 563А">
+            <p id="locationError" class="text-red-500 text-xs mt-1 hidden">Это поле обязательно для заполнения.</p>
+          </div>
+
+          <div>
+            <label for="organization" class="block text-sm font-medium text-gray-700 mb-1">Организация</label>
+            <input id="organization" type="text" class="block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Название организации">
+            <p id="organizationError" class="text-red-500 text-xs mt-1 hidden">Это поле обязательно для заполнения.</p>
+          </div>
+
+          <div>
+            <label for="director" class="block text-sm font-medium text-gray-700 mb-1">ФИО директора</label>
+            <input id="director" type="text" class="block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Полное имя директора">
+            <p id="directorError" class="text-red-500 text-xs mt-1 hidden">Это поле обязательно для заполнения.</p>
+          </div>
+
+          <div>
+            <label for="contact" class="block text-sm font-medium text-gray-700 mb-1">Контакт</label>
+            <input id="contact" type="text" class="block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="+996 555 123 456">
+            <p id="contactError" class="text-red-500 text-xs mt-1 hidden">Это поле обязательно для заполнения.</p>
+          </div>
+
+          <div class="pt-4">
+            <button type="submit" class="w-full flex justify-center items-center py-4 px-4 rounded-lg shadow-sm text-base font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+              </svg>
+              Сгенерировать .docx
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- docx UMD build (IMPORTANT) -->
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+
+  <!-- FileSaver.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+  <script>
+    const form = document.getElementById('infoForm');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!validateForm()) return;
+
+      try {
+        // Ensure docx is available
+        if (!window.docx) throw new Error('docx library failed to load');
+
+        const rayon        = document.getElementById('rayon').value.trim();
+        const location     = document.getElementById('location').value.trim();
+        const organization = document.getElementById('organization').value.trim();
+        const director     = document.getElementById('director').value.trim();
+        const contact      = document.getElementById('contact').value.trim();
+
+        await generateDocx({ rayon, location, organization, director, contact });
+      } catch (err) {
+        console.error(err);
+        alert('Не удалось сгенерировать документ. Подробности в консоли.');
+      }
+    });
+
+    function validateForm() {
+      let ok = true;
+      ['rayon','location','organization','director','contact'].forEach(id => {
+        const input = document.getElementById(id);
+        const error = document.getElementById(id + 'Error');
+        if (input.value.trim() === '') {
+          error.classList.remove('hidden');
+          input.classList.add('border-red-500');
+          input.classList.remove('border-gray-300');
+          ok = false;
+        } else {
+          error.classList.add('hidden');
+          input.classList.remove('border-red-500');
+          input.classList.add('border-gray-300');
+        }
+      });
+      return ok;
+    }
+
+    async function generateDocx(fields) {
+      const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType } = window.docx;
+
+      const label = (text) => new TextRun({ text, bold: true, size: 24, font: 'Times New Roman' });
+      const value = (text) => new TextRun({ text, size: 24, font: 'Times New Roman' });
+
+      const doc = new Document({
+        styles: {
+          default: {
+            document: { run: { font: 'Times New Roman' } }, // good Cyrillic support
+          },
+        },
+        sections: [{
+          children: [
+            new Paragraph({
+              children: [ new TextRun({ text: 'Информация о школе', bold: true }) ],
+              heading: HeadingLevel.TITLE,
+              alignment: AlignmentType.CENTER,
+            }),
+            new Paragraph({ text: '' }), // spacer
+
+            new Paragraph({ children: [ label('Район: '),                 value(fields.rayon)    ] }),
+            new Paragraph({ children: [ label('Место нахождения здания: '), value(fields.location) ] }),
+            new Paragraph({ children: [ label('Организация: '),           value(fields.organization) ] }),
+            new Paragraph({ children: [ label('ФИО директора: '),         value(fields.director) ] }),
+            new Paragraph({ children: [ label('Контакт: '),               value(fields.contact) ] }),
+          ]
+        }]
+      });
+
+      const blob = await Packer.toBlob(doc);
+      saveAs(blob, 'school_information.docx');
+    }
+  </script>
+</body>
+</html>
